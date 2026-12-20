@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20 13:18:12 WIB",
+ "updated": "2026-12-20 13:23:19 WIB",
  "record": "Kaa Invent\nMaink : 1 beast egg",
  "trade_totals": [
   {
@@ -22,7 +22,7 @@
   "folder_name": "Anime Pixel Legends ( Maink ) Speed Gem",
   "running_accounts": 18,
   "valid_accounts": 18,
-  "checked_at": "2026-12-20 13:18:10 WIB",
+  "checked_at": "2026-12-20 13:22:53 WIB",
   "items": [
    {
     "key": "soul_king",
@@ -57,12 +57,22 @@
    {
     "key": "beast_eggs",
     "label": "Beast Eggs",
-    "count": 12,
-    "accounts": 6
+    "count": 13,
+    "accounts": 7
    }
   ]
  },
  "maink_history": [
+  {
+   "time": "2026-12-20 13:22:53 WIB",
+   "key": "beast_eggs",
+   "label": "Beast Eggs",
+   "before": 12,
+   "after": 13,
+   "delta": 1,
+   "accounts_before": 6,
+   "accounts_after": 7
+  },
   {
    "time": "2026-12-20 13:04:27 WIB",
    "key": "beast_eggs",
