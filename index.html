@@ -436,6 +436,12 @@ async function fetchLatestCommit() {
   return r.json();
 }
 
+async function fetchRawLatest() {
+  const r = await fetch('https://raw.githubusercontent.com/KazhaGHB/kaa-invent/main/record.json?t=' + Date.now(), { cache: 'no-store' });
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  return r.json();
+}
+
 async function load(manual) {
   const errBox = document.getElementById('err-box');
   const btn = document.getElementById('refresh-btn');
@@ -445,15 +451,11 @@ async function load(manual) {
   }
   try {
     let d;
-    if (manual) {
-      const results = await Promise.allSettled([fetchLatestCommit(), fetchPages()]);
-      const ok = results.filter(x => x.status === 'fulfilled').map(x => x.value);
-      if (!ok.length) throw new Error('gagal memuat');
-      ok.sort((a, b) => stampKey(b.updated).localeCompare(stampKey(a.updated)));
-      d = ok[0];
-    } else {
-      d = await fetchPages();
-    }
+    const results = await Promise.allSettled([fetchLatestCommit(), fetchRawLatest(), fetchPages()]);
+    const ok = results.filter(x => x.status === 'fulfilled').map(x => x.value);
+    if (!ok.length) throw new Error('gagal memuat');
+    ok.sort((a, b) => stampKey(b.updated).localeCompare(stampKey(a.updated)));
+    d = ok[0];
     errBox.style.display = 'none';
     renderData(d);
   } catch (e) {
