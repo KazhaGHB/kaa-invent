@@ -326,7 +326,7 @@
     <div class="record-wrap">
       <pre id="record-text" class="record-box">Kaa Invent
 Maink : 0 beast egg</pre>
-      <button id="copy-record" class="copy-btn" type="button">Salin total</button>
+      <button id="copy-record" class="copy-btn" type="button">Salin</button>
     </div>
   </section>
 
@@ -336,6 +336,7 @@ Maink : 0 beast egg</pre>
         <h2 id="sec-hist" class="sec-title">Riwayat Berkurang</h2>
         <p class="sec-sub">Catatan setiap Beast Eggs di Stats Maink berkurang</p>
       </div>
+      <button id="copy-history" class="copy-btn" type="button">Salin total</button>
     </div>
     <div id="decrease-hist" class="hist-list"></div>
   </section>
@@ -471,16 +472,27 @@ if (refreshBtn) {
   refreshBtn.addEventListener('click', () => load(true));
 }
 
+async function copyText(txt, btn, label) {
+  try {
+    await navigator.clipboard.writeText(txt);
+    btn.textContent = 'Tersalin';
+    setTimeout(() => { btn.textContent = label; }, 1500);
+  } catch (_) {}
+}
+
 const copyBtn = document.getElementById('copy-record');
 if (copyBtn) {
-  copyBtn.addEventListener('click', async () => {
+  copyBtn.addEventListener('click', () => {
+    const txt = ((document.getElementById('record-text') || {}).textContent || '').trim();
+    copyText(txt, copyBtn, 'Salin');
+  });
+}
+
+const copyHistBtn = document.getElementById('copy-history');
+if (copyHistBtn) {
+  copyHistBtn.addEventListener('click', () => {
     const totalNow = Number((document.getElementById('total-num') || {}).dataset?.total || 0);
-    const txt = 'Total berkurang: -' + totalNow + ' beast egg';
-    try {
-      await navigator.clipboard.writeText(txt);
-      copyBtn.textContent = 'Tersalin';
-      setTimeout(() => { copyBtn.textContent = 'Salin total'; }, 1500);
-    } catch (_) {}
+    copyText('Total berkurang: -' + totalNow + ' beast egg', copyHistBtn, 'Salin total');
   });
 }
 
