@@ -3,21 +3,21 @@
   "totals": {
     "beast_egg": 18
   },
-  "last_check": "2026-12-20 16:51:41 WIB",
-  "last_running": 30,
-  "checks": 168,
+  "last_check": "2026-12-20 16:57:36 WIB",
+  "last_running": 33,
+  "checks": 169,
   "logic_version": 11,
   "cycle": 83,
   "maink_stats_current": {
     "folder_name": "Anime Pixel Legends ( Maink ) Speed Gem",
-    "running_accounts": 30,
+    "running_accounts": 33,
     "waiting_accounts": 0,
-    "active_accounts": 30,
-    "beast_eggs": 2,
+    "active_accounts": 33,
+    "beast_eggs": 3,
     "accounts_with_eggs": 2,
-    "checked_at": "2026-12-20 16:51:41 WIB"
+    "checked_at": "2026-12-20 16:57:36 WIB"
   },
-  "prev_beast_eggs": 2,
+  "prev_beast_eggs": 3,
   "prev_accounts_with_eggs": 2,
   "decrease_history": [
     {
