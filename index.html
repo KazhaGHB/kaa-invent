@@ -399,7 +399,7 @@ function renderData(d) {
     histEl.innerHTML = '<div class="empty">Belum ada kekurangan Beast Eggs tercatat.</div>';
     return;
   }
-  histEl.innerHTML = hist.slice(0, 100).map(ev => {
+  histEl.innerHTML = hist.map(ev => {
     const delta = Number(ev.delta || -Number(ev.decrease || 0));
     return '<div class="hist-item">' +
       '<div class="hist-left">' +
