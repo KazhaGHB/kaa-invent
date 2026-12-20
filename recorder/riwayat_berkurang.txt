@@ -1,5 +1,0 @@
-2026-12-20 13:04:27 WIB | Maink | Beast Eggs 13 -> 12 (-1)
-2026-12-20 13:23:40 WIB | Maink | Beast Eggs 13 -> 0 (-13)
-2026-12-20 13:30:07 WIB | Maink | Beast Eggs 2 -> 1 (-1)
-2026-12-20 13:32:28 WIB | Maink | Beast Eggs 1 -> 0 (-1)
-2026-12-20 16:51:09 WIB | Maink | Beast Eggs 4 -> 2 (-2)
