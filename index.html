@@ -2,40 +2,515 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>Kaa Invent</title>
+<meta name="theme-color" content="#0b0f17">
+<title>Kaa Invent — Stats Maink & Trade</title>
 <style>
-  :root { color-scheme: dark; }
-  body { margin: 0; padding: 16px; background: #111; color: #eee; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
-  main { max-width: 640px; margin: 0 auto; }
-  pre { white-space: pre-wrap; word-break: break-word; font-size: 18px; line-height: 1.6; background: #1c1c1c; border: 1px solid #333; border-radius: 10px; padding: 14px; margin: 0 0 12px; }
-  #meta { font-size: 13px; color: #aaa; margin-bottom: 18px; }
-  h2 { font-size: 15px; color: #ccc; margin: 18px 0 8px; }
-  #hist { font-size: 13px; color: #ddd; }
-  .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #3c3; margin-right: 6px; }
+  :root {
+    color-scheme: dark;
+    --bg: #0b0f17;
+    --surface: #121826;
+    --surface-2: #172033;
+    --border: rgba(148, 163, 184, 0.14);
+    --border-hi: rgba(56, 189, 248, 0.35);
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --dim: #64748b;
+    --green: #22c55e;
+    --green-bg: rgba(34, 197, 94, 0.14);
+    --red: #f87171;
+    --red-bg: rgba(248, 113, 113, 0.14);
+    --amber: #f59e0b;
+    --violet: #a78bfa;
+    --rose: #fb7185;
+    --cyan: #38bdf8;
+    --indigo: #818cf8;
+    --emerald: #34d399;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 16px 14px 36px;
+    background: radial-gradient(120% 80% at 50% 0%, #131c31 0%, var(--bg) 55%);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap {
+    max-width: 680px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  /* Header */
+  header {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 4px 2px 2px;
+  }
+  .title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  h1 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 750;
+    letter-spacing: -0.02em;
+  }
+  .live-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #bbf7d0;
+    background: rgba(34, 197, 94, 0.14);
+    border: 1px solid rgba(34, 197, 94, 0.3);
+    padding: 4px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 8px var(--green);
+  }
+  .meta-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 14px;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+
+  /* Sections */
+  section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 15px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .sec-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .sec-title {
+    margin: 0;
+    font-size: 15.5px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .sec-sub {
+    margin: 2px 0 0;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    font-size: 12px;
+    font-weight: 600;
+    color: #e2e8f0;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    padding: 4px 9px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  /* 6-item Maink Jackpots Grid */
+  .grid-6 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  @media (min-width: 540px) {
+    .grid-6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  .stat-card {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 12px 11px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    position: relative;
+    overflow: hidden;
+  }
+  .stat-card::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    height: 3px;
+    background: var(--accent, #475569);
+    opacity: 0.75;
+  }
+  .stat-card.has-val {
+    border-color: rgba(148, 163, 184, 0.28);
+    background: linear-gradient(180deg, rgba(30, 41, 59, 0.9) 0%, var(--surface-2) 100%);
+  }
+  .stat-label {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #cbd5e1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .stat-num {
+    font-size: 26px;
+    font-weight: 800;
+    line-height: 1.15;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+    color: var(--text);
+  }
+  .stat-num.zero {
+    color: #64748b;
+  }
+  .stat-sub {
+    font-size: 11.5px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Trade Totals Grid */
+  .grid-trade {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+  @media (min-width: 540px) {
+    .grid-trade { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+  .trade-card {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 11px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .trade-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .trade-num {
+    font-size: 22px;
+    font-weight: 750;
+    font-variant-numeric: tabular-nums;
+    color: var(--text);
+  }
+  .trade-num.zero { color: #64748b; }
+
+  /* History Lists */
+  .hist-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .hist-item {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .hist-left {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+  .hist-name {
+    font-size: 13.5px;
+    font-weight: 650;
+    color: var(--text);
+  }
+  .hist-detail {
+    font-size: 12px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .hist-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 3px;
+    flex-shrink: 0;
+  }
+  .delta {
+    display: inline-block;
+    font-size: 12.5px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  .delta.up { color: #4ade80; background: var(--green-bg); }
+  .delta.down { color: var(--red); background: var(--red-bg); }
+  .hist-time {
+    font-size: 11px;
+    color: var(--dim);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .empty {
+    font-size: 13px;
+    color: var(--dim);
+    background: rgba(15, 23, 42, 0.5);
+    border: 1px dashed var(--border);
+    border-radius: 10px;
+    padding: 14px 12px;
+    text-align: center;
+  }
+  .err {
+    font-size: 12.5px;
+    color: #fca5a5;
+    background: rgba(239, 68, 68, 0.12);
+    border: 1px solid rgba(239, 68, 68, 0.25);
+    border-radius: 10px;
+    padding: 10px 12px;
+    display: none;
+  }
 </style>
 </head>
 <body>
-<main>
-  <pre id="rec">memuat...</pre>
-  <div id="meta"></div>
-  <h2>Riwayat</h2>
-  <pre id="hist">-</pre>
+<main class="wrap">
+  <header>
+    <div class="title-row">
+      <h1>Kaa Invent</h1>
+      <span class="live-pill"><span class="dot"></span>Live · 30d</span>
+    </div>
+    <div class="meta-bar">
+      <span id="meta-updated">Memuat data...</span>
+      <span id="meta-checked"></span>
+    </div>
+    <div id="err-box" class="err"></div>
+  </header>
+
+  <section aria-labelledby="sec-maink">
+    <div class="sec-head">
+      <div>
+        <h2 id="sec-maink" class="sec-title">Stats Folder Maink</h2>
+        <p class="sec-sub">6 item jackpot dari akun Maink yang sedang running</p>
+      </div>
+      <span id="running-badge" class="badge">- akun running</span>
+    </div>
+    <div id="maink-grid" class="grid-6"></div>
+  </section>
+
+  <section aria-labelledby="sec-trade">
+    <div class="sec-head">
+      <div>
+        <h2 id="sec-trade" class="sec-title">Trade Masuk ke Kaa10060</h2>
+        <p class="sec-sub">Total barang dari Maink yang terkonfirmasi diterima Kaa10060</p>
+      </div>
+      <span class="badge">Kaa10060</span>
+    </div>
+    <div id="trade-grid" class="grid-trade"></div>
+  </section>
+
+  <section aria-labelledby="sec-maink-hist">
+    <div class="sec-head">
+      <div>
+        <h2 id="sec-maink-hist" class="sec-title">Riwayat Perubahan Stats Maink</h2>
+        <p class="sec-sub">Perubahan 6 item jackpot Maink (terpisah dari total trade)</p>
+      </div>
+    </div>
+    <div id="maink-hist" class="hist-list"></div>
+  </section>
+
+  <section aria-labelledby="sec-trade-hist">
+    <div class="sec-head">
+      <div>
+        <h2 id="sec-trade-hist" class="sec-title">Riwayat Trade ke Kaa10060</h2>
+        <p class="sec-sub">Catatan barang yang masuk ke Kaa10060 lewat trade</p>
+      </div>
+    </div>
+    <div id="trade-hist" class="hist-list"></div>
+  </section>
 </main>
+
 <script>
+const ACCENTS = {
+  soul_king: '#f59e0b',
+  wish_dragon: '#a78bfa',
+  secret_fighters: '#fb7185',
+  secret_pets: '#38bdf8',
+  secret_gear: '#818cf8',
+  beast_eggs: '#34d399',
+};
+
+const DEFAULT_MAINK_ITEMS = [
+  { key: 'soul_king', label: 'Soul King', count: 0, accounts: 0 },
+  { key: 'wish_dragon', label: 'Wish Dragon', count: 0, accounts: 0 },
+  { key: 'secret_fighters', label: 'Secret fighters', count: 0, accounts: 0 },
+  { key: 'secret_pets', label: 'Secret pets', count: 0, accounts: 0 },
+  { key: 'secret_gear', label: 'Secret gear', count: 0, accounts: 0 },
+  { key: 'beast_eggs', label: 'Beast Eggs', count: 0, accounts: 0 },
+];
+
+const DEFAULT_TRADE_TOTALS = [
+  { key: 'beast_egg', label: 'Beast Egg', count: 0 },
+  { key: 'secret_gear', label: 'Secret Gear', count: 0 },
+  { key: 'secret', label: 'Secret', count: 0 },
+  { key: 'divine', label: 'Divine', count: 0 },
+];
+
+function esc(s) {
+  return String(s ?? '').replace(/[&<>"']/g, c => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[c]));
+}
+
+function fmtNum(n) {
+  return Number(n || 0).toLocaleString('id-ID');
+}
+
+function shortTime(ts) {
+  if (!ts) return '-';
+  // "2026-12-20 12:25:00 WIB" -> "20 Des 12:25 WIB"
+  const m = String(ts).match(/(\d{4})-(\d{2})-(\d{2})\s+(\d{2}:\d{2})(?::\d{2})?\s*(WIB)?/);
+  if (!m) return ts;
+  const bulan = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+  const mo = bulan[parseInt(m[2], 10) - 1] || m[2];
+  return parseInt(m[3], 10) + ' ' + mo + ' ' + m[4] + ' WIB';
+}
+
+function renderMainkStats(ms) {
+  const grid = document.getElementById('maink-grid');
+  const badge = document.getElementById('running-badge');
+  const running = ms && typeof ms.running_accounts === 'number' ? ms.running_accounts : 0;
+  const valid = ms && typeof ms.valid_accounts === 'number' ? ms.valid_accounts : running;
+  badge.textContent = valid === running
+    ? running + ' akun running'
+    : valid + '/' + running + ' akun valid';
+
+  const items = (ms && Array.isArray(ms.items) && ms.items.length === 6)
+    ? ms.items
+    : DEFAULT_MAINK_ITEMS;
+
+  grid.innerHTML = items.map(it => {
+    const c = Number(it.count || 0);
+    const acc = Number(it.accounts || 0);
+    const accent = ACCENTS[it.key] || '#38bdf8';
+    return '<div class="stat-card' + (c > 0 ? ' has-val' : '') + '" style="--accent:' + accent + '">' +
+      '<div class="stat-label">' + esc(it.label) + '</div>' +
+      '<div class="stat-num' + (c === 0 ? ' zero' : '') + '">' + fmtNum(c) + '</div>' +
+      '<div class="stat-sub">' + acc + ' akun</div>' +
+    '</div>';
+  }).join('');
+}
+
+function renderTradeTotals(totals) {
+  const grid = document.getElementById('trade-grid');
+  const list = (Array.isArray(totals) && totals.length > 0) ? totals : DEFAULT_TRADE_TOTALS;
+  grid.innerHTML = list.map(it => {
+    const c = Number(it.count || 0);
+    return '<div class="trade-card">' +
+      '<div class="trade-label">' + esc(it.label) + '</div>' +
+      '<div class="trade-num' + (c === 0 ? ' zero' : '') + '">' + fmtNum(c) + '</div>' +
+    '</div>';
+  }).join('');
+}
+
+function renderMainkHistory(hist) {
+  const el = document.getElementById('maink-hist');
+  if (!Array.isArray(hist) || hist.length === 0) {
+    el.innerHTML = '<div class="empty">Belum ada perubahan pada 6 item stats Maink.</div>';
+    return;
+  }
+  el.innerHTML = hist.slice(0, 50).map(ev => {
+    const d = Number(ev.delta || 0);
+    const cls = d >= 0 ? 'up' : 'down';
+    const sign = d >= 0 ? '+' : '';
+    return '<div class="hist-item">' +
+      '<div class="hist-left">' +
+        '<div class="hist-name">' + esc(ev.label) + '</div>' +
+        '<div class="hist-detail">' + fmtNum(ev.before) + ' → ' + fmtNum(ev.after) +
+          ' · ' + Number(ev.accounts_after || 0) + ' akun</div>' +
+      '</div>' +
+      '<div class="hist-right">' +
+        '<span class="delta ' + cls + '">' + sign + fmtNum(d) + '</span>' +
+        '<span class="hist-time">' + esc(shortTime(ev.time)) + '</span>' +
+      '</div>' +
+    '</div>';
+  }).join('');
+}
+
+function renderTradeHistory(hist, rawHistory) {
+  const el = document.getElementById('trade-hist');
+  if (Array.isArray(hist) && hist.length > 0) {
+    el.innerHTML = hist.slice(0, 50).map(ev => {
+      return '<div class="hist-item">' +
+        '<div class="hist-left">' +
+          '<div class="hist-name">' + esc(ev.label) + '</div>' +
+          '<div class="hist-detail">Dari ' + esc(ev.account) + ' ke Kaa10060</div>' +
+        '</div>' +
+        '<div class="hist-right">' +
+          '<span class="delta up">+' + fmtNum(ev.count) + '</span>' +
+          '<span class="hist-time">' + esc(shortTime(ev.time)) + '</span>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+    return;
+  }
+  if (rawHistory && rawHistory.trim()) {
+    const lines = rawHistory.trim().split('\n').reverse().slice(0, 50);
+    el.innerHTML = lines.map(line =>
+      '<div class="hist-item"><div class="hist-left"><div class="hist-detail">' + esc(line) + '</div></div></div>'
+    ).join('');
+    return;
+  }
+  el.innerHTML = '<div class="empty">Belum ada trade masuk ke Kaa10060.</div>';
+}
+
 async function load() {
+  const errBox = document.getElementById('err-box');
   try {
     const r = await fetch('record.json?t=' + Date.now(), { cache: 'no-store' });
-    if (!r.ok) throw new Error(r.status);
+    if (!r.ok) throw new Error('HTTP ' + r.status);
     const d = await r.json();
-    document.getElementById('rec').textContent = d.record;
-    document.getElementById('meta').innerHTML = '<span class="dot"></span>Terakhir diperbarui: ' + d.updated + ' · cek otomatis tiap 30 detik';
-    document.getElementById('hist').textContent = (d.history && d.history.trim()) ? d.history.trim() : 'Belum ada riwayat.';
+    errBox.style.display = 'none';
+    document.getElementById('meta-updated').textContent = 'Diperbarui: ' + (d.updated || '-');
+    const checked = d.maink_stats && d.maink_stats.checked_at ? d.maink_stats.checked_at : '';
+    document.getElementById('meta-checked').textContent = checked ? 'Cek Maink: ' + shortTime(checked) : '';
+    renderMainkStats(d.maink_stats);
+    renderTradeTotals(d.trade_totals);
+    renderMainkHistory(d.maink_history);
+    renderTradeHistory(d.trade_history, d.history);
   } catch (e) {
-    document.getElementById('meta').textContent = 'Gagal memuat data, coba lagi sebentar lagi.';
+    errBox.textContent = 'Gagal memuat data terbaru. Mencoba lagi otomatis...';
+    errBox.style.display = 'block';
   }
 }
+
 load();
 setInterval(load, 30000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
