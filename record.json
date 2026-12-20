@@ -1,36 +1,11 @@
 {
- "updated": "2026-12-20 13:16:35 WIB",
- "record": "Kaa Invent\nMaink : 1 beast egg, 0 secret gear, 0 secret, 0 divine, 0 secret pet, 0 wish dragon",
+ "updated": "2026-12-20 13:18:12 WIB",
+ "record": "Kaa Invent\nMaink : 1 beast egg",
  "trade_totals": [
   {
    "key": "beast_egg",
    "label": "Beast Eggs",
    "count": 1
-  },
-  {
-   "key": "secret_gear",
-   "label": "Secret Gear",
-   "count": 0
-  },
-  {
-   "key": "secret",
-   "label": "Secret Fighters",
-   "count": 0
-  },
-  {
-   "key": "divine",
-   "label": "Soul King (Divine)",
-   "count": 0
-  },
-  {
-   "key": "secret_pet",
-   "label": "Secret Pets",
-   "count": 0
-  },
-  {
-   "key": "wish_dragon",
-   "label": "Wish Dragon",
-   "count": 0
   }
  ],
  "trade_history": [
@@ -47,7 +22,7 @@
   "folder_name": "Anime Pixel Legends ( Maink ) Speed Gem",
   "running_accounts": 18,
   "valid_accounts": 18,
-  "checked_at": "2026-12-20 13:14:54 WIB",
+  "checked_at": "2026-12-20 13:18:10 WIB",
   "items": [
    {
     "key": "soul_king",
