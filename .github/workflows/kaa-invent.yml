@@ -1,0 +1,53 @@
+name: Kaa Invent recorder
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: kaa-invent-recorder
+  cancel-in-progress: false
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Cek Stats Maink tiap 45 detik
+        env:
+          W_API_KEY: ${{ secrets.W_API_KEY }}
+        run: |
+          set -u
+          cd recorder
+          end=$((SECONDS + 290))
+          while [ $SECONDS -lt $end ]; do
+            python3 kaa_invent.py --once || echo "cek gagal, coba lagi"
+            python3 publish_record.py || echo "publish gagal"
+            cd ..
+            git add record.json recorder/state.json recorder/web_data.json recorder/Kaa_Invent.txt recorder/riwayat_berkurang.txt
+            if ! git diff --cached --quiet; then
+              git -c user.name=KazhaGHB -c user.email=kazhaghb@users.noreply.github.com commit -q -m "update data $(TZ=Asia/Jakarta date '+%Y-%m-%d %H:%M:%S') WIB"
+              for i in 1 2 3 4 5; do
+                if git push -q origin HEAD:main; then break; fi
+                git pull -q --rebase -X theirs origin main || git rebase --abort || true
+              done
+            fi
+            cd recorder
+            if [ $SECONDS -lt $end ]; then sleep 45; fi
+          done
+
+      - name: Jalankan putaran berikutnya
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run kaa-invent.yml --ref main -R "$GITHUB_REPOSITORY" || echo "gagal memicu putaran berikutnya, jadwal 5 menit akan mencoba lagi"

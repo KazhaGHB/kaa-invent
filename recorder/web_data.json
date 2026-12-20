@@ -1,0 +1,61 @@
+{
+  "record": "Kaa Invent\nMaink : 18 beast egg",
+  "last_check": "2026-12-20 16:51:09 WIB",
+  "beast_egg_total": 18,
+  "maink_stats": {
+    "folder_name": "Anime Pixel Legends ( Maink ) Speed Gem",
+    "running_accounts": 30,
+    "waiting_accounts": 0,
+    "active_accounts": 30,
+    "beast_eggs": 2,
+    "accounts_with_eggs": 2,
+    "checked_at": "2026-12-20 16:51:09 WIB"
+  },
+  "decrease_history": [
+    {
+      "time": "2026-12-20 16:51:09 WIB",
+      "before": 4,
+      "after": 2,
+      "delta": -2,
+      "decrease": 2,
+      "accounts_before": 3,
+      "accounts_after": 2
+    },
+    {
+      "time": "2026-12-20 13:32:28 WIB",
+      "before": 1,
+      "after": 0,
+      "delta": -1,
+      "decrease": 1,
+      "accounts_before": 1,
+      "accounts_after": 0
+    },
+    {
+      "time": "2026-12-20 13:30:07 WIB",
+      "before": 2,
+      "after": 1,
+      "delta": -1,
+      "decrease": 1,
+      "accounts_before": 2,
+      "accounts_after": 1
+    },
+    {
+      "time": "2026-12-20 13:23:40 WIB",
+      "before": 13,
+      "after": 0,
+      "delta": -13,
+      "decrease": 13,
+      "accounts_before": 7,
+      "accounts_after": 0
+    },
+    {
+      "time": "2026-12-20 13:04:27 WIB",
+      "before": 13,
+      "after": 12,
+      "delta": -1,
+      "decrease": 1,
+      "accounts_before": 7,
+      "accounts_after": 6
+    }
+  ]
+}
