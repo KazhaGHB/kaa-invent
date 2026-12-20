@@ -226,6 +226,11 @@
     display: flex;
     flex-direction: column;
     gap: 8px;
+    max-height: 420px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-right: 4px;
+    -webkit-overflow-scrolling: touch;
   }
   .hist-item {
     background: var(--surface-2);
@@ -321,7 +326,7 @@
     <div class="record-wrap">
       <pre id="record-text" class="record-box">Kaa Invent
 Maink : 0 beast egg</pre>
-      <button id="copy-record" class="copy-btn" type="button">Salin</button>
+      <button id="copy-record" class="copy-btn" type="button">Salin total</button>
     </div>
   </section>
 
@@ -376,6 +381,7 @@ function renderData(d) {
 
   const total = Number(d.beast_egg_total ?? 0);
   document.getElementById('total-num').textContent = fmtNum(total);
+  document.getElementById('total-num').dataset.total = String(total);
 
   const running = Number(ms.running_accounts ?? 0);
   const waiting = Number(ms.waiting_accounts ?? 0);
@@ -468,11 +474,12 @@ if (refreshBtn) {
 const copyBtn = document.getElementById('copy-record');
 if (copyBtn) {
   copyBtn.addEventListener('click', async () => {
-    const txt = (document.getElementById('record-text') || {}).textContent || '';
+    const totalNow = Number((document.getElementById('total-num') || {}).dataset?.total || 0);
+    const txt = 'Total berkurang: -' + totalNow + ' beast egg';
     try {
       await navigator.clipboard.writeText(txt);
       copyBtn.textContent = 'Tersalin';
-      setTimeout(() => { copyBtn.textContent = 'Salin'; }, 1500);
+      setTimeout(() => { copyBtn.textContent = 'Salin total'; }, 1500);
     } catch (_) {}
   });
 }
