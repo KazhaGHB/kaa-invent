@@ -330,6 +330,23 @@
     cursor: pointer;
   }
   .copy-btn:active { opacity: 0.8; }
+  .refresh-btn {
+    background: var(--surface-2);
+    color: #e2e8f0;
+    border: 1px solid var(--border-hi);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .refresh-btn:active { opacity: 0.8; }
+  .refresh-btn:disabled { opacity: 0.6; cursor: wait; }
+  .title-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
 </style>
 </head>
 <body>
@@ -337,7 +354,10 @@
   <header>
     <div class="title-row">
       <h1>Kaa Invent</h1>
-      <span class="live-pill"><span class="dot"></span>Live · 30d</span>
+      <div class="title-actions">
+        <span class="live-pill"><span class="dot"></span>Live · 30d</span>
+        <button id="refresh-btn" class="refresh-btn" type="button">Refresh</button>
+      </div>
     </div>
     <div class="meta-bar">
       <span id="meta-updated">Memuat data...</span>
@@ -528,30 +548,82 @@ function renderTradeHistory(hist, rawHistory) {
   el.innerHTML = '<div class="empty">Belum ada trade masuk ke Kaa10060.</div>';
 }
 
-async function load() {
+const API_RECORD = 'https://api.github.com/repos/KazhaGHB/kaa-invent/contents/record.json?ref=main';
+let shownUpdated = '';
+
+function stampKey(ts) {
+  const m = String(ts || '').match(/(\d{4})-(\d{2})-(\d{2})\s+(\d{2}):(\d{2}):(\d{2})/);
+  return m ? m.slice(1).join('') : '';
+}
+
+function renderData(d) {
+  const key = stampKey(d.updated);
+  if (key && shownUpdated && key < shownUpdated) return;
+  if (key) shownUpdated = key;
+  document.getElementById('meta-updated').textContent = 'Diperbarui: ' + (d.updated || '-');
+  const checked = d.maink_stats && d.maink_stats.checked_at ? d.maink_stats.checked_at : '';
+  document.getElementById('meta-checked').textContent = checked ? 'Cek Maink: ' + shortTime(checked) : '';
+  const recEl = document.getElementById('record-text');
+  if (recEl) {
+    recEl.textContent = (d.record && d.record.trim())
+      ? d.record.trim()
+      : 'Kaa Invent\nMaink : 0 beast egg';
+  }
+  renderMainkStats(d.maink_stats);
+  renderTradeTotals(d.trade_totals);
+  renderMainkHistory(d.maink_history);
+  renderTradeHistory(d.trade_history, d.history);
+}
+
+async function fetchPages() {
+  const r = await fetch('record.json?t=' + Date.now(), { cache: 'no-store' });
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  return r.json();
+}
+
+async function fetchLatestCommit() {
+  const r = await fetch(API_RECORD + '&t=' + Date.now(), {
+    cache: 'no-store',
+    headers: { 'Accept': 'application/vnd.github.raw+json' }
+  });
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  return r.json();
+}
+
+async function load(manual) {
   const errBox = document.getElementById('err-box');
+  const btn = document.getElementById('refresh-btn');
+  if (manual && btn) {
+    btn.disabled = true;
+    btn.textContent = 'Memuat...';
+  }
   try {
-    const r = await fetch('record.json?t=' + Date.now(), { cache: 'no-store' });
-    if (!r.ok) throw new Error('HTTP ' + r.status);
-    const d = await r.json();
-    errBox.style.display = 'none';
-    document.getElementById('meta-updated').textContent = 'Diperbarui: ' + (d.updated || '-');
-    const checked = d.maink_stats && d.maink_stats.checked_at ? d.maink_stats.checked_at : '';
-    document.getElementById('meta-checked').textContent = checked ? 'Cek Maink: ' + shortTime(checked) : '';
-    const recEl = document.getElementById('record-text');
-    if (recEl) {
-      recEl.textContent = (d.record && d.record.trim())
-        ? d.record.trim()
-        : 'Kaa Invent\nMaink : 0 beast egg, 0 secret gear, 0 secret, 0 divine';
+    let d;
+    if (manual) {
+      const results = await Promise.allSettled([fetchLatestCommit(), fetchPages()]);
+      const ok = results.filter(x => x.status === 'fulfilled').map(x => x.value);
+      if (!ok.length) throw new Error('gagal memuat');
+      ok.sort((a, b) => stampKey(b.updated).localeCompare(stampKey(a.updated)));
+      d = ok[0];
+    } else {
+      d = await fetchPages();
     }
-    renderMainkStats(d.maink_stats);
-    renderTradeTotals(d.trade_totals);
-    renderMainkHistory(d.maink_history);
-    renderTradeHistory(d.trade_history, d.history);
+    errBox.style.display = 'none';
+    renderData(d);
   } catch (e) {
     errBox.textContent = 'Gagal memuat data terbaru. Mencoba lagi otomatis...';
     errBox.style.display = 'block';
+  } finally {
+    if (manual && btn) {
+      btn.disabled = false;
+      btn.textContent = 'Refresh';
+    }
   }
+}
+
+const refreshBtn = document.getElementById('refresh-btn');
+if (refreshBtn) {
+  refreshBtn.addEventListener('click', () => load(true));
 }
 
 const copyBtn = document.getElementById('copy-record');
@@ -566,9 +638,9 @@ if (copyBtn) {
   });
 }
 
-load();
-setInterval(load, 30000);
-document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
+load(false);
+setInterval(() => load(false), 30000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) load(false); });
 </script>
 <noscript><meta http-equiv="refresh" content="60"></noscript>
 </body>
