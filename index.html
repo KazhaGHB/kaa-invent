@@ -298,6 +298,38 @@
     padding: 10px 12px;
     display: none;
   }
+  .record-wrap {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    background: #0d1424;
+    border: 1px solid var(--border-hi);
+    border-radius: 10px;
+    padding: 11px 12px;
+  }
+  .record-box {
+    margin: 0;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #e2e8f0;
+    white-space: pre-wrap;
+    word-break: break-word;
+    flex: 1;
+  }
+  .copy-btn {
+    flex-shrink: 0;
+    background: var(--surface-2);
+    color: #cbd5e1;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .copy-btn:active { opacity: 0.8; }
 </style>
 </head>
 <body>
@@ -332,6 +364,11 @@
         <p class="sec-sub">Total barang dari Maink yang terkonfirmasi diterima Kaa10060</p>
       </div>
       <span class="badge">Kaa10060</span>
+    </div>
+    <div class="record-wrap">
+      <pre id="record-text" class="record-box">Kaa Invent
+Maink : 0 beast egg, 0 secret gear, 0 secret, 0 divine</pre>
+      <button id="copy-record" class="copy-btn" type="button">Salin</button>
     </div>
     <div id="trade-grid" class="grid-trade"></div>
   </section>
@@ -501,6 +538,12 @@ async function load() {
     document.getElementById('meta-updated').textContent = 'Diperbarui: ' + (d.updated || '-');
     const checked = d.maink_stats && d.maink_stats.checked_at ? d.maink_stats.checked_at : '';
     document.getElementById('meta-checked').textContent = checked ? 'Cek Maink: ' + shortTime(checked) : '';
+    const recEl = document.getElementById('record-text');
+    if (recEl) {
+      recEl.textContent = (d.record && d.record.trim())
+        ? d.record.trim()
+        : 'Kaa Invent\nMaink : 0 beast egg, 0 secret gear, 0 secret, 0 divine';
+    }
     renderMainkStats(d.maink_stats);
     renderTradeTotals(d.trade_totals);
     renderMainkHistory(d.maink_history);
@@ -509,6 +552,18 @@ async function load() {
     errBox.textContent = 'Gagal memuat data terbaru. Mencoba lagi otomatis...';
     errBox.style.display = 'block';
   }
+}
+
+const copyBtn = document.getElementById('copy-record');
+if (copyBtn) {
+  copyBtn.addEventListener('click', async () => {
+    const txt = (document.getElementById('record-text') || {}).textContent || '';
+    try {
+      await navigator.clipboard.writeText(txt);
+      copyBtn.textContent = 'Tersalin';
+      setTimeout(() => { copyBtn.textContent = 'Salin'; }, 1500);
+    } catch (_) {}
+  });
 }
 
 load();
