@@ -1,14 +1,21 @@
 {
- "updated": "2026-12-20 13:31:09 WIB",
- "record": "Kaa Invent\nMaink : 3 beast egg",
+ "updated": "2026-12-20 13:32:46 WIB",
+ "record": "Kaa Invent\nMaink : 4 beast egg",
  "trade_totals": [
   {
    "key": "beast_egg",
    "label": "Beast Eggs",
-   "count": 3
+   "count": 4
   }
  ],
  "trade_history": [
+  {
+   "time": "2026-12-20 13:32:28 WIB",
+   "account": "RynKolar26",
+   "category": "beast_egg",
+   "label": "Beast Eggs",
+   "count": 1
+  },
   {
    "time": "2026-12-20 13:30:54 WIB",
    "account": "Moxarare462",
@@ -31,12 +38,12 @@
    "count": 1
   }
  ],
- "history": "2026-12-20 13:04:27 WIB | Moxarare4009 | beast egg -1 | trade ke Kaa10060 dikonfirmasi log & inventory Kaa10060\n2026-12-20 13:30:07 WIB | DaroKelin24 | beast egg -1 | trade ke Kaa10060 dikonfirmasi log & inventory Kaa10060\n2026-12-20 13:30:54 WIB | Moxarare462 | beast egg -1 | trade ke Kaa10060 dikonfirmasi log & inventory Kaa10060\n",
+ "history": "2026-12-20 13:04:27 WIB | Moxarare4009 | beast egg -1 | trade ke Kaa10060 dikonfirmasi log & inventory Kaa10060\n2026-12-20 13:30:07 WIB | DaroKelin24 | beast egg -1 | trade ke Kaa10060 dikonfirmasi log & inventory Kaa10060\n2026-12-20 13:30:54 WIB | Moxarare462 | beast egg -1 | trade ke Kaa10060 dikonfirmasi log & inventory Kaa10060\n2026-12-20 13:32:28 WIB | RynKolar26 | beast egg -1 | trade ke Kaa10060 dikonfirmasi log & inventory Kaa10060\n",
  "maink_stats": {
   "folder_name": "Anime Pixel Legends ( Maink ) Speed Gem",
   "running_accounts": 18,
   "valid_accounts": 10,
-  "checked_at": "2026-12-20 13:30:54 WIB",
+  "checked_at": "2026-12-20 13:32:28 WIB",
   "items": [
    {
     "key": "soul_king",
@@ -71,12 +78,22 @@
    {
     "key": "beast_eggs",
     "label": "Beast Eggs",
-    "count": 1,
-    "accounts": 1
+    "count": 0,
+    "accounts": 0
    }
   ]
  },
  "maink_history": [
+  {
+   "time": "2026-12-20 13:32:28 WIB",
+   "key": "beast_eggs",
+   "label": "Beast Eggs",
+   "before": 1,
+   "after": 0,
+   "delta": -1,
+   "accounts_before": 1,
+   "accounts_after": 0
+  },
   {
    "time": "2026-12-20 13:30:07 WIB",
    "key": "beast_eggs",
