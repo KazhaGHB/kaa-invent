@@ -28,6 +28,8 @@ jobs:
           W_API_KEY: ${{ secrets.W_API_KEY }}
         run: |
           set -u
+          git config user.name "KazhaGHB"
+          git config user.email "kazhaghb@users.noreply.github.com"
           cd recorder
           end=$((SECONDS + 290))
           while [ $SECONDS -lt $end ]; do
@@ -39,7 +41,11 @@ jobs:
               git -c user.name=KazhaGHB -c user.email=kazhaghb@users.noreply.github.com commit -q -m "update data $(TZ=Asia/Jakarta date '+%Y-%m-%d %H:%M:%S') WIB"
               for i in 1 2 3 4 5; do
                 if git push -q origin HEAD:main; then break; fi
-                git pull -q --rebase -X theirs origin main || git rebase --abort || true
+                if ! git pull -q --rebase origin main; then
+                  git rebase --abort || true
+                  echo "gabung dengan GitHub gagal, ulangi di cek berikutnya"
+                  break
+                fi
               done
             fi
             cd recorder
