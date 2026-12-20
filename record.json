@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20 13:23:19 WIB",
+ "updated": "2026-12-20 13:23:55 WIB",
  "record": "Kaa Invent\nMaink : 1 beast egg",
  "trade_totals": [
   {
@@ -20,9 +20,9 @@
  "history": "2026-12-20 13:04:27 WIB | Moxarare4009 | beast egg -1 | trade ke Kaa10060 dikonfirmasi log & inventory Kaa10060\n",
  "maink_stats": {
   "folder_name": "Anime Pixel Legends ( Maink ) Speed Gem",
-  "running_accounts": 18,
-  "valid_accounts": 18,
-  "checked_at": "2026-12-20 13:22:53 WIB",
+  "running_accounts": 15,
+  "valid_accounts": 1,
+  "checked_at": "2026-12-20 13:23:40 WIB",
   "items": [
    {
     "key": "soul_king",
@@ -57,12 +57,22 @@
    {
     "key": "beast_eggs",
     "label": "Beast Eggs",
-    "count": 13,
-    "accounts": 7
+    "count": 0,
+    "accounts": 0
    }
   ]
  },
  "maink_history": [
+  {
+   "time": "2026-12-20 13:23:40 WIB",
+   "key": "beast_eggs",
+   "label": "Beast Eggs",
+   "before": 13,
+   "after": 0,
+   "delta": -13,
+   "accounts_before": 7,
+   "accounts_after": 0
+  },
   {
    "time": "2026-12-20 13:22:53 WIB",
    "key": "beast_eggs",
