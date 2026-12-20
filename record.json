@@ -1,168 +1,53 @@
 {
- "updated": "2026-12-20 13:32:46 WIB",
- "record": "Kaa Invent\nMaink : 4 beast egg",
- "trade_totals": [
-  {
-   "key": "beast_egg",
-   "label": "Beast Eggs",
-   "count": 4
-  }
- ],
- "trade_history": [
-  {
-   "time": "2026-12-20 13:32:28 WIB",
-   "account": "RynKolar26",
-   "category": "beast_egg",
-   "label": "Beast Eggs",
-   "count": 1
-  },
-  {
-   "time": "2026-12-20 13:30:54 WIB",
-   "account": "Moxarare462",
-   "category": "beast_egg",
-   "label": "Beast Eggs",
-   "count": 1
-  },
-  {
-   "time": "2026-12-20 13:30:07 WIB",
-   "account": "DaroKelin24",
-   "category": "beast_egg",
-   "label": "Beast Eggs",
-   "count": 1
-  },
-  {
-   "time": "2026-12-20 13:04:27 WIB",
-   "account": "Moxarare4009",
-   "category": "beast_egg",
-   "label": "Beast Eggs",
-   "count": 1
-  }
- ],
- "history": "2026-12-20 13:04:27 WIB | Moxarare4009 | beast egg -1 | trade ke Kaa10060 dikonfirmasi log & inventory Kaa10060\n2026-12-20 13:30:07 WIB | DaroKelin24 | beast egg -1 | trade ke Kaa10060 dikonfirmasi log & inventory Kaa10060\n2026-12-20 13:30:54 WIB | Moxarare462 | beast egg -1 | trade ke Kaa10060 dikonfirmasi log & inventory Kaa10060\n2026-12-20 13:32:28 WIB | RynKolar26 | beast egg -1 | trade ke Kaa10060 dikonfirmasi log & inventory Kaa10060\n",
+ "updated": "2026-12-20 13:37:09 WIB",
+ "record": "Kaa Invent\nMaink : 16 beast egg",
+ "beast_egg_total": 16,
  "maink_stats": {
   "folder_name": "Anime Pixel Legends ( Maink ) Speed Gem",
   "running_accounts": 18,
-  "valid_accounts": 10,
-  "checked_at": "2026-12-20 13:32:28 WIB",
-  "items": [
-   {
-    "key": "soul_king",
-    "label": "Soul King",
-    "count": 0,
-    "accounts": 0
-   },
-   {
-    "key": "wish_dragon",
-    "label": "Wish Dragon",
-    "count": 0,
-    "accounts": 0
-   },
-   {
-    "key": "secret_fighters",
-    "label": "Secret fighters",
-    "count": 0,
-    "accounts": 0
-   },
-   {
-    "key": "secret_pets",
-    "label": "Secret pets",
-    "count": 0,
-    "accounts": 0
-   },
-   {
-    "key": "secret_gear",
-    "label": "Secret gear",
-    "count": 0,
-    "accounts": 0
-   },
-   {
-    "key": "beast_eggs",
-    "label": "Beast Eggs",
-    "count": 0,
-    "accounts": 0
-   }
-  ]
+  "waiting_accounts": 0,
+  "active_accounts": 18,
+  "beast_eggs": 0,
+  "accounts_with_eggs": 0,
+  "checked_at": "2026-12-20 13:37:05 WIB"
  },
- "maink_history": [
+ "decrease_history": [
   {
    "time": "2026-12-20 13:32:28 WIB",
-   "key": "beast_eggs",
-   "label": "Beast Eggs",
    "before": 1,
    "after": 0,
    "delta": -1,
+   "decrease": 1,
    "accounts_before": 1,
    "accounts_after": 0
   },
   {
    "time": "2026-12-20 13:30:07 WIB",
-   "key": "beast_eggs",
-   "label": "Beast Eggs",
    "before": 2,
    "after": 1,
    "delta": -1,
+   "decrease": 1,
    "accounts_before": 2,
    "accounts_after": 1
   },
   {
-   "time": "2026-12-20 13:29:21 WIB",
-   "key": "beast_eggs",
-   "label": "Beast Eggs",
-   "before": 1,
-   "after": 2,
-   "delta": 1,
-   "accounts_before": 1,
-   "accounts_after": 2
-  },
-  {
-   "time": "2026-12-20 13:28:34 WIB",
-   "key": "beast_eggs",
-   "label": "Beast Eggs",
-   "before": 0,
-   "after": 1,
-   "delta": 1,
-   "accounts_before": 0,
-   "accounts_after": 1
-  },
-  {
    "time": "2026-12-20 13:23:40 WIB",
-   "key": "beast_eggs",
-   "label": "Beast Eggs",
    "before": 13,
    "after": 0,
    "delta": -13,
+   "decrease": 13,
    "accounts_before": 7,
    "accounts_after": 0
   },
   {
-   "time": "2026-12-20 13:22:53 WIB",
-   "key": "beast_eggs",
-   "label": "Beast Eggs",
-   "before": 12,
-   "after": 13,
-   "delta": 1,
-   "accounts_before": 6,
-   "accounts_after": 7
-  },
-  {
    "time": "2026-12-20 13:04:27 WIB",
-   "key": "beast_eggs",
-   "label": "Beast Eggs",
    "before": 13,
    "after": 12,
    "delta": -1,
+   "decrease": 1,
    "accounts_before": 7,
    "accounts_after": 6
-  },
-  {
-   "time": "2026-12-20 13:02:53 WIB",
-   "key": "beast_eggs",
-   "label": "Beast Eggs",
-   "before": 12,
-   "after": 13,
-   "delta": 1,
-   "accounts_before": 6,
-   "accounts_after": 7
   }
- ]
+ ],
+ "history": "2026-12-20 13:04:27 WIB | Maink | Beast Eggs 13 -> 12 (-1)\n2026-12-20 13:23:40 WIB | Maink | Beast Eggs 13 -> 0 (-13)\n2026-12-20 13:30:07 WIB | Maink | Beast Eggs 2 -> 1 (-1)\n2026-12-20 13:32:28 WIB | Maink | Beast Eggs 1 -> 0 (-1)\n"
 }
