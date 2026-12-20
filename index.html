@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0b0f17">
-<title>Kaa Invent — Stats Maink & Trade</title>
+<title>Kaa Invent — Beast Egg Maink</title>
 <style>
   :root {
     color-scheme: dark;
@@ -18,15 +18,9 @@
     --muted: #94a3b8;
     --dim: #64748b;
     --green: #22c55e;
-    --green-bg: rgba(34, 197, 94, 0.14);
+    --emerald: #34d399;
     --red: #f87171;
     --red-bg: rgba(248, 113, 113, 0.14);
-    --amber: #f59e0b;
-    --violet: #a78bfa;
-    --rose: #fb7185;
-    --cyan: #38bdf8;
-    --indigo: #818cf8;
-    --emerald: #34d399;
     --radius: 14px;
   }
   * { box-sizing: border-box; }
@@ -40,19 +34,17 @@
     -webkit-font-smoothing: antialiased;
   }
   .wrap {
-    max-width: 680px;
+    max-width: 560px;
     margin: 0 auto;
     display: flex;
     flex-direction: column;
-    gap: 18px;
+    gap: 16px;
   }
-
-  /* Header */
   header {
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    padding: 4px 2px 2px;
+    gap: 8px;
+    padding: 4px 2px 0;
   }
   .title-row {
     display: flex;
@@ -65,6 +57,11 @@
     font-size: 22px;
     font-weight: 750;
     letter-spacing: -0.02em;
+  }
+  .title-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
   }
   .live-pill {
     display: inline-flex;
@@ -86,21 +83,40 @@
     background: var(--green);
     box-shadow: 0 0 8px var(--green);
   }
+  .refresh-btn {
+    background: var(--surface-2);
+    color: #e2e8f0;
+    border: 1px solid var(--border-hi);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .refresh-btn:active { opacity: 0.8; }
+  .refresh-btn:disabled { opacity: 0.6; cursor: wait; }
   .meta-bar {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 8px 14px;
+    gap: 6px 14px;
     font-size: 12.5px;
     color: var(--muted);
   }
-
-  /* Sections */
+  .err {
+    font-size: 12.5px;
+    color: #fca5a5;
+    background: rgba(239, 68, 68, 0.12);
+    border: 1px solid rgba(239, 68, 68, 0.25);
+    border-radius: 10px;
+    padding: 10px 12px;
+    display: none;
+  }
   section {
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    padding: 15px 14px;
+    padding: 16px 15px;
     display: flex;
     flex-direction: column;
     gap: 12px;
@@ -130,102 +146,82 @@
     color: #e2e8f0;
     background: var(--surface-2);
     border: 1px solid var(--border);
-    padding: 4px 9px;
+    padding: 4px 10px;
     border-radius: 999px;
     white-space: nowrap;
   }
-
-  /* 6-item Maink Jackpots Grid */
-  .grid-6 {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-  }
-  @media (min-width: 540px) {
-    .grid-6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  }
-  .stat-card {
-    background: var(--surface-2);
-    border: 1px solid var(--border);
+  .total-card {
+    background: linear-gradient(180deg, rgba(30, 41, 59, 0.85) 0%, var(--surface-2) 100%);
+    border: 1px solid rgba(52, 211, 153, 0.28);
     border-radius: 12px;
-    padding: 12px 12px 11px;
+    padding: 16px;
     display: flex;
-    flex-direction: column;
-    gap: 4px;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
     position: relative;
     overflow: hidden;
   }
-  .stat-card::before {
+  .total-card::before {
     content: "";
     position: absolute;
     left: 0;
     top: 0;
     right: 0;
     height: 3px;
-    background: var(--accent, #475569);
-    opacity: 0.75;
+    background: var(--emerald);
   }
-  .stat-card.has-val {
-    border-color: rgba(148, 163, 184, 0.28);
-    background: linear-gradient(180deg, rgba(30, 41, 59, 0.9) 0%, var(--surface-2) 100%);
+  .total-num {
+    font-size: 40px;
+    font-weight: 800;
+    line-height: 1.05;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.03em;
+    color: var(--text);
   }
-  .stat-label {
-    font-size: 12.5px;
+  .total-unit {
+    font-size: 14px;
     font-weight: 600;
     color: #cbd5e1;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    margin-left: 6px;
   }
-  .stat-num {
-    font-size: 26px;
-    font-weight: 800;
-    line-height: 1.15;
-    font-variant-numeric: tabular-nums;
-    letter-spacing: -0.02em;
-    color: var(--text);
-  }
-  .stat-num.zero {
-    color: #64748b;
-  }
-  .stat-sub {
-    font-size: 11.5px;
+  .total-meta {
+    text-align: right;
+    font-size: 12.5px;
     color: var(--muted);
     font-variant-numeric: tabular-nums;
   }
-
-  /* Trade Totals Grid */
-  .grid-trade {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 9px;
-  }
-  @media (min-width: 540px) {
-    .grid-trade { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  }
-  .trade-card {
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    border-radius: 11px;
-    padding: 11px 12px;
+  .record-wrap {
     display: flex;
-    flex-direction: column;
-    gap: 2px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: #0d1424;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
   }
-  .trade-label {
+  .record-box {
+    margin: 0;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 13px;
+    line-height: 1.45;
+    color: #e2e8f0;
+    white-space: pre-wrap;
+    flex: 1;
+  }
+  .copy-btn {
+    flex-shrink: 0;
+    background: var(--surface-2);
+    color: #cbd5e1;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 6px 10px;
     font-size: 12px;
     font-weight: 600;
-    color: var(--muted);
+    cursor: pointer;
   }
-  .trade-num {
-    font-size: 22px;
-    font-weight: 750;
-    font-variant-numeric: tabular-nums;
-    color: var(--text);
-  }
-  .trade-num.zero { color: #64748b; }
-
-  /* History Lists */
+  .copy-btn:active { opacity: 0.8; }
   .hist-list {
     display: flex;
     flex-direction: column;
@@ -245,7 +241,6 @@
     display: flex;
     flex-direction: column;
     gap: 2px;
-    min-width: 0;
   }
   .hist-name {
     font-size: 13.5px;
@@ -253,7 +248,7 @@
     color: var(--text);
   }
   .hist-detail {
-    font-size: 12px;
+    font-size: 12.5px;
     color: var(--muted);
     font-variant-numeric: tabular-nums;
   }
@@ -264,16 +259,16 @@
     gap: 3px;
     flex-shrink: 0;
   }
-  .delta {
+  .delta-down {
     display: inline-block;
-    font-size: 12.5px;
+    font-size: 13px;
     font-weight: 700;
     font-variant-numeric: tabular-nums;
-    padding: 2px 8px;
+    padding: 2px 9px;
     border-radius: 999px;
+    color: var(--red);
+    background: var(--red-bg);
   }
-  .delta.up { color: #4ade80; background: var(--green-bg); }
-  .delta.down { color: var(--red); background: var(--red-bg); }
   .hist-time {
     font-size: 11px;
     color: var(--dim);
@@ -288,64 +283,6 @@
     border-radius: 10px;
     padding: 14px 12px;
     text-align: center;
-  }
-  .err {
-    font-size: 12.5px;
-    color: #fca5a5;
-    background: rgba(239, 68, 68, 0.12);
-    border: 1px solid rgba(239, 68, 68, 0.25);
-    border-radius: 10px;
-    padding: 10px 12px;
-    display: none;
-  }
-  .record-wrap {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 10px;
-    background: #0d1424;
-    border: 1px solid var(--border-hi);
-    border-radius: 10px;
-    padding: 11px 12px;
-  }
-  .record-box {
-    margin: 0;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    font-size: 13px;
-    line-height: 1.5;
-    color: #e2e8f0;
-    white-space: pre-wrap;
-    word-break: break-word;
-    flex: 1;
-  }
-  .copy-btn {
-    flex-shrink: 0;
-    background: var(--surface-2);
-    color: #cbd5e1;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 6px 10px;
-    font-size: 12px;
-    font-weight: 600;
-    cursor: pointer;
-  }
-  .copy-btn:active { opacity: 0.8; }
-  .refresh-btn {
-    background: var(--surface-2);
-    color: #e2e8f0;
-    border: 1px solid var(--border-hi);
-    border-radius: 999px;
-    padding: 6px 14px;
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
-  }
-  .refresh-btn:active { opacity: 0.8; }
-  .refresh-btn:disabled { opacity: 0.6; cursor: wait; }
-  .title-actions {
-    display: flex;
-    align-items: center;
-    gap: 8px;
   }
 </style>
 </head>
@@ -366,80 +303,40 @@
     <div id="err-box" class="err"></div>
   </header>
 
-  <section aria-labelledby="sec-maink">
+  <section aria-labelledby="sec-total">
     <div class="sec-head">
       <div>
-        <h2 id="sec-maink" class="sec-title">Stats Folder Maink</h2>
-        <p class="sec-sub">6 item jackpot dari akun Maink yang sedang running</p>
+        <h2 id="sec-total" class="sec-title">Total Beast Egg</h2>
+        <p class="sec-sub">Akumulasi kekurangan Beast Eggs dari Stats folder Maink</p>
       </div>
-      <span id="running-badge" class="badge">- akun running</span>
+      <span id="active-badge" class="badge">- akun aktif</span>
     </div>
-    <div id="maink-grid" class="grid-6"></div>
-  </section>
-
-  <section aria-labelledby="sec-trade">
-    <div class="sec-head">
+    <div class="total-card">
       <div>
-        <h2 id="sec-trade" class="sec-title">Trade Masuk ke Kaa10060</h2>
-        <p class="sec-sub">Total barang dari Maink yang terkonfirmasi diterima Kaa10060</p>
+        <span id="total-num" class="total-num">0</span>
+        <span class="total-unit">beast egg</span>
       </div>
-      <span class="badge">Kaa10060</span>
+      <div id="stats-now" class="total-meta">Stats sekarang: 0</div>
     </div>
     <div class="record-wrap">
       <pre id="record-text" class="record-box">Kaa Invent
-Maink : 0 beast egg, 0 secret gear, 0 secret, 0 divine</pre>
+Maink : 0 beast egg</pre>
       <button id="copy-record" class="copy-btn" type="button">Salin</button>
     </div>
-    <div id="trade-grid" class="grid-trade"></div>
   </section>
 
-  <section aria-labelledby="sec-maink-hist">
+  <section aria-labelledby="sec-hist">
     <div class="sec-head">
       <div>
-        <h2 id="sec-maink-hist" class="sec-title">Riwayat Perubahan Stats Maink</h2>
-        <p class="sec-sub">Perubahan 6 item jackpot Maink (terpisah dari total trade)</p>
+        <h2 id="sec-hist" class="sec-title">Riwayat Berkurang</h2>
+        <p class="sec-sub">Catatan setiap Beast Eggs di Stats Maink berkurang</p>
       </div>
     </div>
-    <div id="maink-hist" class="hist-list"></div>
-  </section>
-
-  <section aria-labelledby="sec-trade-hist">
-    <div class="sec-head">
-      <div>
-        <h2 id="sec-trade-hist" class="sec-title">Riwayat Trade ke Kaa10060</h2>
-        <p class="sec-sub">Catatan barang yang masuk ke Kaa10060 lewat trade</p>
-      </div>
-    </div>
-    <div id="trade-hist" class="hist-list"></div>
+    <div id="decrease-hist" class="hist-list"></div>
   </section>
 </main>
 
 <script>
-const ACCENTS = {
-  soul_king: '#f59e0b',
-  wish_dragon: '#a78bfa',
-  secret_fighters: '#fb7185',
-  secret_pets: '#38bdf8',
-  secret_gear: '#818cf8',
-  beast_eggs: '#34d399',
-};
-
-const DEFAULT_MAINK_ITEMS = [
-  { key: 'soul_king', label: 'Soul King', count: 0, accounts: 0 },
-  { key: 'wish_dragon', label: 'Wish Dragon', count: 0, accounts: 0 },
-  { key: 'secret_fighters', label: 'Secret fighters', count: 0, accounts: 0 },
-  { key: 'secret_pets', label: 'Secret pets', count: 0, accounts: 0 },
-  { key: 'secret_gear', label: 'Secret gear', count: 0, accounts: 0 },
-  { key: 'beast_eggs', label: 'Beast Eggs', count: 0, accounts: 0 },
-];
-
-const DEFAULT_TRADE_TOTALS = [
-  { key: 'beast_egg', label: 'Beast Egg', count: 0 },
-  { key: 'secret_gear', label: 'Secret Gear', count: 0 },
-  { key: 'secret', label: 'Secret', count: 0 },
-  { key: 'divine', label: 'Divine', count: 0 },
-];
-
 function esc(s) {
   return String(s ?? '').replace(/[&<>"']/g, c => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
@@ -452,100 +349,11 @@ function fmtNum(n) {
 
 function shortTime(ts) {
   if (!ts) return '-';
-  // "2026-12-20 12:25:00 WIB" -> "20 Des 12:25 WIB"
   const m = String(ts).match(/(\d{4})-(\d{2})-(\d{2})\s+(\d{2}:\d{2})(?::\d{2})?\s*(WIB)?/);
   if (!m) return ts;
   const bulan = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
   const mo = bulan[parseInt(m[2], 10) - 1] || m[2];
   return parseInt(m[3], 10) + ' ' + mo + ' ' + m[4] + ' WIB';
-}
-
-function renderMainkStats(ms) {
-  const grid = document.getElementById('maink-grid');
-  const badge = document.getElementById('running-badge');
-  const running = ms && typeof ms.running_accounts === 'number' ? ms.running_accounts : 0;
-  const valid = ms && typeof ms.valid_accounts === 'number' ? ms.valid_accounts : running;
-  badge.textContent = valid === running
-    ? running + ' akun running'
-    : valid + '/' + running + ' akun valid';
-
-  const items = (ms && Array.isArray(ms.items) && ms.items.length === 6)
-    ? ms.items
-    : DEFAULT_MAINK_ITEMS;
-
-  grid.innerHTML = items.map(it => {
-    const c = Number(it.count || 0);
-    const acc = Number(it.accounts || 0);
-    const accent = ACCENTS[it.key] || '#38bdf8';
-    return '<div class="stat-card' + (c > 0 ? ' has-val' : '') + '" style="--accent:' + accent + '">' +
-      '<div class="stat-label">' + esc(it.label) + '</div>' +
-      '<div class="stat-num' + (c === 0 ? ' zero' : '') + '">' + fmtNum(c) + '</div>' +
-      '<div class="stat-sub">' + acc + ' akun</div>' +
-    '</div>';
-  }).join('');
-}
-
-function renderTradeTotals(totals) {
-  const grid = document.getElementById('trade-grid');
-  const list = (Array.isArray(totals) && totals.length > 0) ? totals : DEFAULT_TRADE_TOTALS;
-  grid.innerHTML = list.map(it => {
-    const c = Number(it.count || 0);
-    return '<div class="trade-card">' +
-      '<div class="trade-label">' + esc(it.label) + '</div>' +
-      '<div class="trade-num' + (c === 0 ? ' zero' : '') + '">' + fmtNum(c) + '</div>' +
-    '</div>';
-  }).join('');
-}
-
-function renderMainkHistory(hist) {
-  const el = document.getElementById('maink-hist');
-  if (!Array.isArray(hist) || hist.length === 0) {
-    el.innerHTML = '<div class="empty">Belum ada perubahan pada 6 item stats Maink.</div>';
-    return;
-  }
-  el.innerHTML = hist.slice(0, 50).map(ev => {
-    const d = Number(ev.delta || 0);
-    const cls = d >= 0 ? 'up' : 'down';
-    const sign = d >= 0 ? '+' : '';
-    return '<div class="hist-item">' +
-      '<div class="hist-left">' +
-        '<div class="hist-name">' + esc(ev.label) + '</div>' +
-        '<div class="hist-detail">' + fmtNum(ev.before) + ' → ' + fmtNum(ev.after) +
-          ' · ' + Number(ev.accounts_after || 0) + ' akun</div>' +
-      '</div>' +
-      '<div class="hist-right">' +
-        '<span class="delta ' + cls + '">' + sign + fmtNum(d) + '</span>' +
-        '<span class="hist-time">' + esc(shortTime(ev.time)) + '</span>' +
-      '</div>' +
-    '</div>';
-  }).join('');
-}
-
-function renderTradeHistory(hist, rawHistory) {
-  const el = document.getElementById('trade-hist');
-  if (Array.isArray(hist) && hist.length > 0) {
-    el.innerHTML = hist.slice(0, 50).map(ev => {
-      return '<div class="hist-item">' +
-        '<div class="hist-left">' +
-          '<div class="hist-name">' + esc(ev.label) + '</div>' +
-          '<div class="hist-detail">Dari ' + esc(ev.account) + ' ke Kaa10060</div>' +
-        '</div>' +
-        '<div class="hist-right">' +
-          '<span class="delta up">+' + fmtNum(ev.count) + '</span>' +
-          '<span class="hist-time">' + esc(shortTime(ev.time)) + '</span>' +
-        '</div>' +
-      '</div>';
-    }).join('');
-    return;
-  }
-  if (rawHistory && rawHistory.trim()) {
-    const lines = rawHistory.trim().split('\n').reverse().slice(0, 50);
-    el.innerHTML = lines.map(line =>
-      '<div class="hist-item"><div class="hist-left"><div class="hist-detail">' + esc(line) + '</div></div></div>'
-    ).join('');
-    return;
-  }
-  el.innerHTML = '<div class="empty">Belum ada trade masuk ke Kaa10060.</div>';
 }
 
 const API_RECORD = 'https://api.github.com/repos/KazhaGHB/kaa-invent/contents/record.json?ref=main';
@@ -560,19 +368,50 @@ function renderData(d) {
   const key = stampKey(d.updated);
   if (key && shownUpdated && key < shownUpdated) return;
   if (key) shownUpdated = key;
+
   document.getElementById('meta-updated').textContent = 'Diperbarui: ' + (d.updated || '-');
-  const checked = d.maink_stats && d.maink_stats.checked_at ? d.maink_stats.checked_at : '';
-  document.getElementById('meta-checked').textContent = checked ? 'Cek Maink: ' + shortTime(checked) : '';
+  const ms = d.maink_stats || {};
+  const checked = ms.checked_at || '';
+  document.getElementById('meta-checked').textContent = checked ? 'Cek Stats: ' + shortTime(checked) : '';
+
+  const total = Number(d.beast_egg_total ?? 0);
+  document.getElementById('total-num').textContent = fmtNum(total);
+
+  const running = Number(ms.running_accounts ?? 0);
+  const waiting = Number(ms.waiting_accounts ?? 0);
+  const active = Number(ms.active_accounts ?? (running + waiting));
+  const badgeText = waiting > 0
+    ? running + ' running, ' + waiting + ' waiting'
+    : active + ' akun aktif';
+  document.getElementById('active-badge').textContent = badgeText;
+
+  const curEggs = Number(ms.beast_eggs ?? 0);
+  document.getElementById('stats-now').textContent = 'Stats sekarang: ' + fmtNum(curEggs);
+
   const recEl = document.getElementById('record-text');
-  if (recEl) {
-    recEl.textContent = (d.record && d.record.trim())
-      ? d.record.trim()
-      : 'Kaa Invent\nMaink : 0 beast egg';
+  recEl.textContent = (d.record && d.record.trim())
+    ? d.record.trim()
+    : 'Kaa Invent\nMaink : ' + total + ' beast egg';
+
+  const histEl = document.getElementById('decrease-hist');
+  const hist = Array.isArray(d.decrease_history) ? d.decrease_history : [];
+  if (hist.length === 0) {
+    histEl.innerHTML = '<div class="empty">Belum ada kekurangan Beast Eggs tercatat.</div>';
+    return;
   }
-  renderMainkStats(d.maink_stats);
-  renderTradeTotals(d.trade_totals);
-  renderMainkHistory(d.maink_history);
-  renderTradeHistory(d.trade_history, d.history);
+  histEl.innerHTML = hist.slice(0, 100).map(ev => {
+    const delta = Number(ev.delta || -Number(ev.decrease || 0));
+    return '<div class="hist-item">' +
+      '<div class="hist-left">' +
+        '<div class="hist-name">Beast Eggs</div>' +
+        '<div class="hist-detail">' + fmtNum(ev.before) + ' → ' + fmtNum(ev.after) + '</div>' +
+      '</div>' +
+      '<div class="hist-right">' +
+        '<span class="delta-down">' + fmtNum(delta) + '</span>' +
+        '<span class="hist-time">' + esc(shortTime(ev.time)) + '</span>' +
+      '</div>' +
+    '</div>';
+  }).join('');
 }
 
 async function fetchPages() {
