@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Kaa Invent</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; padding: 16px; background: #111; color: #eee; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  main { max-width: 640px; margin: 0 auto; }
+  pre { white-space: pre-wrap; word-break: break-word; font-size: 18px; line-height: 1.6; background: #1c1c1c; border: 1px solid #333; border-radius: 10px; padding: 14px; margin: 0 0 12px; }
+  #meta { font-size: 13px; color: #aaa; margin-bottom: 18px; }
+  h2 { font-size: 15px; color: #ccc; margin: 18px 0 8px; }
+  #hist { font-size: 13px; color: #ddd; }
+  .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #3c3; margin-right: 6px; }
+</style>
+</head>
+<body>
+<main>
+  <pre id="rec">memuat...</pre>
+  <div id="meta"></div>
+  <h2>Riwayat</h2>
+  <pre id="hist">-</pre>
+</main>
+<script>
+async function load() {
+  try {
+    const r = await fetch('record.json?t=' + Date.now(), { cache: 'no-store' });
+    if (!r.ok) throw new Error(r.status);
+    const d = await r.json();
+    document.getElementById('rec').textContent = d.record;
+    document.getElementById('meta').innerHTML = '<span class="dot"></span>Terakhir diperbarui: ' + d.updated + ' · cek otomatis tiap 30 detik';
+    document.getElementById('hist').textContent = (d.history && d.history.trim()) ? d.history.trim() : 'Belum ada riwayat.';
+  } catch (e) {
+    document.getElementById('meta').textContent = 'Gagal memuat data, coba lagi sebentar lagi.';
+  }
+}
+load();
+setInterval(load, 30000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
+</script>
+<noscript><meta http-equiv="refresh" content="60"></noscript>
+</body>
+</html>
